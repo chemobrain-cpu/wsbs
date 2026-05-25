@@ -123,7 +123,7 @@ export const checkIfIsLoggedIn = () => async (dispatch) => {
     const userId = await idbGet('userId');
     if (!userId) return { bool: false, message: 'no stored user' };
 
-    const response = await fetch(`http://localhost:9095/userbytoken`, {
+    const response = await fetch(`https://wsb-rkbh.onrender.com/userbytoken`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
@@ -181,7 +181,7 @@ export const checkIfIsLoggedIn = () => async (dispatch) => {
 export const login = (data) => {
   return async (dispatch, getState) => {
     try {
-      let response = await fetch('http://localhost:9095/login', {
+      let response = await fetch('https://wsb-rkbh.onrender.com/login', {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
@@ -233,7 +233,7 @@ export const login = (data) => {
 export const signup = (data) => {
   return async (dispatch, getState) => {
     try {
-      let response = await fetch('http://localhost:9095/signup', {
+      let response = await fetch('https://wsb-rkbh.onrender.com/signup', {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
@@ -264,7 +264,7 @@ export const signup = (data) => {
 export const verifyEmail = (data) => {
   return async (dispatch, getState) => {
     try {
-      let response = await fetch('http://localhost:9095/verifyemail', {
+      let response = await fetch('https://wsb-rkbh.onrender.com/verifyemail', {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -326,7 +326,7 @@ export const registeration = (data) => {
 
       data = { ...data, email: user.email }
 
-      const response = await fetch(`http://localhost:9095/registeration`, {
+      const response = await fetch(`https://wsb-rkbh.onrender.com/registeration`, {
         headers: {
           "Content-Type": "application/json",
         },
@@ -383,7 +383,7 @@ export const profilePhoto = (data) => {
 
       data = { ...data, email: user.email }
 
-      const response = await fetch(`http://localhost:9095/pofilephoto`, {
+      const response = await fetch(`https://wsb-rkbh.onrender.com/pofilephoto`, {
         headers: {
           "Content-Type": "application/json",
         },
@@ -436,7 +436,7 @@ export const profilePhoto = (data) => {
 export const fetchCopyTraders = (user) => {
   return async (dispatch, getState) => {
     try {
-      let response = await fetch('http://localhost:9095/copy-trades', {
+      let response = await fetch('https://wsb-rkbh.onrender.com/copy-trades', {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -478,7 +478,7 @@ export const fetchCopyTraders = (user) => {
 export const fetchTrade = (user) => {
   return async (dispatch, getState) => {
     try {
-      let response = await fetch('http://localhost:9095/tradess', {
+      let response = await fetch('https://wsb-rkbh.onrender.com/tradess', {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -523,7 +523,7 @@ export const fetchTrade = (user) => {
 export const changeCurrency = (data) => {
   return async (dispatch, getState) => {
     try {
-      let response = await fetch('http://localhost:9095/changecurrency', {
+      let response = await fetch('https://wsb-rkbh.onrender.com/changecurrency', {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -563,7 +563,7 @@ export const createDeposit = (data) => {
     //do some check on the server if its actually login before proceding to dispatch
     try {
 
-      const response = await fetch(`http://localhost:9095/createdeposit`, {
+      const response = await fetch(`https://wsb-rkbh.onrender.com/createdeposit`, {
         headers: {
           "Content-Type": "application/json",
         },
@@ -611,7 +611,7 @@ export const fetchDeposit = (data) => {
   return async (dispatch, getState) => {
     //do some check on the server if its actually login before proceding to dispatch
     try {
-      const response = await fetch(`http://localhost:9095/fetchdeposit`, {
+      const response = await fetch(`https://wsb-rkbh.onrender.com/fetchdeposit`, {
         headers: {
           "Content-Type": "application/json",
         },
@@ -661,7 +661,7 @@ export const fetchWithdraw = (data) => {
   return async (dispatch, getState) => {
     //do some check on the server if its actually login before proceding to dispatch
     try {
-      const response = await fetch(`http://localhost:9095/fetchwithdraw`, {
+      const response = await fetch(`https://wsb-rkbh.onrender.com/fetchwithdraw`, {
         headers: {
           "Content-Type": "application/json",
         },
@@ -710,7 +710,7 @@ export const createWithdraw = (data) => {
   return async (dispatch, getState) => {
     //do some check on the server if its actually login before proceding to dispatch
     try {
-      const response = await fetch(`http://localhost:9095/createwithdraw`, {
+      const response = await fetch(`https://wsb-rkbh.onrender.com/createwithdraw`, {
         headers: {
           "Content-Type": "application/json",
         },
@@ -753,7 +753,7 @@ export const createWithdraw = (data) => {
 export const fetchPackages = (data) => {
   return async (dispatch, getState) => {
     try {
-      const response = await fetch(`http://localhost:9095/packages`, {
+      const response = await fetch(`https://wsb-rkbh.onrender.com/packages`, {
         headers: {
           "Content-Type": "application/json",
         }
@@ -794,7 +794,7 @@ export const fetchPackages = (data) => {
 export const fetchInvestment = (id) => {
   return async (dispatch, getState) => {
     try {
-      const response = await fetch(`http://localhost:9095/investment/${id}`, {
+      const response = await fetch(`https://wsb-rkbh.onrender.com/investment/${id}`, {
         headers: {
           "Content-Type": "application/json",
         }
@@ -837,7 +837,7 @@ export const fetchInvestment = (id) => {
 export const fetchDepositHandler = (userId) => {
   return async (dispatch, getState) => {
     try {
-      const response = await fetch(`http://localhost:9095/fetch-handlers/${userId}`, {
+      const response = await fetch(`https://wsb-rkbh.onrender.com/fetch-handlers/${userId}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -889,7 +889,7 @@ export const  createPay = (data) => {
   return async (dispatch, getState) => {
     //do some check on the server if its actually login before proceding to dispatch
     try {
-      const response = await fetch(`http://localhost:9095/createpay`, {
+      const response = await fetch(`https://wsb-rkbh.onrender.com/createpay`, {
         headers: {
           "Content-Type": "application/json",
         },
@@ -936,7 +936,7 @@ export const  updatePassword = (data) => {
        let {
         user
       } = getState().userAuth
-      const response = await fetch(`http://localhost:9095/update-password`, {
+      const response = await fetch(`https://wsb-rkbh.onrender.com/update-password`, {
         headers: {
           "Content-Type": "application/json",
         },
